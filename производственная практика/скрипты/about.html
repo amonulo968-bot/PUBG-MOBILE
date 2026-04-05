@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О проекте - PUBG Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .about-hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(255,215,0,0.1) 0%, transparent 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .about-hero h2 {
+            color: #ffd700;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        
+        .about-hero p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .stat-card {
+            background: rgba(255,215,0,0.1);
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.2);
+        }
+        
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #ffd700;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            color: #ccc;
+            margin-top: 10px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .feature-card {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #444;
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            border-color: #ffd700;
+            background: rgba(255,215,0,0.05);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card h3 {
+            color: #ffd700;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+            margin: 40px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ffd700, transparent);
+        }
+        
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        
+        .timeline-content {
+            width: 45%;
+            background: rgba(255,215,0,0.1);
+            border: 1px solid #ffd700;
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .timeline-date {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: #ffd700;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255,215,0,0.5);
+        }
+        
+        .team-section {
+            margin: 50px 0;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .team-member {
+            text-align: center;
+            padding: 25px;
+            background: rgba(255,215,0,0.05);
+            border-radius: 15px;
+            border: 1px solid #444;
+            transition: all 0.3s ease;
+        }
+        
+        .team-member:hover {
+            border-color: #ffd700;
+            transform: scale(1.02);
+        }
+        
+        .member-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        
+        .team-member h4 {
+            color: #ffd700;
+            margin-bottom: 5px;
+        }
+        
+        .member-role {
+            color: #888;
+            font-size: 14px;
+        }
+        
+        .light-theme .about-hero {
+            background: linear-gradient(135deg, rgba(0,0,0,0.05) 0%, transparent 100%);
+        }
+        
+        .light-theme .about-hero h2,
+        .light-theme .stat-number,
+        .light-theme .feature-card h3,
+        .light-theme .timeline-date,
+        .light-theme .team-member h4 {
+            color: #333;
+        }
+        
+        .light-theme .stat-card {
+            background: rgba(0,0,0,0.05);
+            border-color: #333;
+        }
+        
+        .light-theme .feature-card {
+            background: rgba(0,0,0,0.03);
+            border-color: #ddd;
+        }
+        
+        .light-theme .feature-card:hover {
+            border-color: #333;
+        }
+        
+        .light-theme .timeline-content {
+            background: rgba(0,0,0,0.05);
+            border-color: #333;
+        }
+        
+        .light-theme .timeline::before {
+            background: linear-gradient(to bottom, #333, transparent);
+        }
+        
+        .light-theme .timeline-dot {
+            background: #333;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+        
+        .light-theme .team-member {
+            background: rgba(0,0,0,0.03);
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 50px;
+            }
+            
+            .timeline-content {
+                width: 100%;
+            }
+            
+            .timeline-dot {
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button id="theme-btn" onclick="toggleTheme()">🌙</button>
+
+    <header>
+        <nav>
+            <img src="https://cdn.ruwiki.ru/ruwiki/files/c/c9/%D0%9B%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF_%D0%B8%D0%B3%D1%80%D1%8B_PlayerUnknown%27s_Battlegrounds.jpg" alt="Лого" style="width: 50px; margin-right: 20px;">
+            <div class="logo">PUBG GUIDE</div>
+            <ul id="menu">
+                <ul id="menu" style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                <div style="display: flex; gap: 30px; flex-wrap: wrap; justify-content: center;">
+                    <li><a href="3index.html">Главная</a></li>
+                    <li><a href="3characters.html">Персонажи</a></li>
+                    <li><a href="3maps.html">Карты</a></li>
+                    <li><a href="3guide.html">Гайд</a></li>
+                    <li><a href="esports.html">Киберспорт</a></li>
+                </div>
+                <div style="display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; margin-top: 5px;">
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="gallery.html">Галерея</a></li>
+                    <li><a href="3contacts.html">Контакты</a></li>
+                </div>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>О проекте</h1>
+        
+        <div class="about-hero">
+            <h2>PUBG Guide — твой путеводитель в мире королевской битвы</h2>
+            <p>Мы создали этот проект, чтобы помочь игрокам всех уровней освоиться в PUBG. От новичков до профессионалов — здесь каждый найдёт полезную информацию, свежие гайды и актуальные новости.</p>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <span class="stat-number">50+</span>
+                <div class="stat-label">Гайдов и статей</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">10K+</span>
+                <div class="stat-label">Ежемесячных посетителей</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">5</span>
+                <div class="stat-label">Карт в базе</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">24/7</span>
+                <div class="stat-label">Обновления</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Что мы предлагаем</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Подробные гайды</h3>
+                <p>Изучайте тактики выживания, управления отдачей и правильного позиционирования от опытных игроков.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🗺️</div>
+                <h3>Интерактивные карты</h3>
+                <p>Узнайте лучшие точки лута, зоны высадки и тактические позиции на всех картах PUBG.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Киберспорт</h3>
+                <p>Следите за турнирами, командами и результатами профессиональных игроков.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Галерея скинов</h3>
+                <p>Коллекция редких и классических скинов оружия и костюмов с историей их появления.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Система рангов</h3>
+                <p>Полное руководство по ранговой системе и советы по быстрому продвижению.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>Сообщество</h3>
+                <p>Общайтесь с другими игроками, делитесь опытом и находите напарников для игры.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">История проекта</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">Март 2024</div>
+                    <h3>Запуск проекта</h3>
+                    <p>Создание первой версии сайта с базовыми гайдами по картам Эрангель и Мирамар.</p>
+                </div>
+                <div class="timeline-dot"></div>
+                <div></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">Июнь 2024</div>
+                    <h3>Расширение контента</h3>
+                    <p>Добавлены разделы с персонажами, системой рангов и интерактивными картами.</p>
+                </div>
+                <div class="timeline-dot"></div>
+                <div></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">Сентябрь 2024</div>
+                    <h3>Галерея и киберспорт</h3>
+                    <p>Запуск раздела с коллекцией скинов и трекером киберспортивных событий.</p>
+                </div>
+                <div class="timeline-dot"></div>
+                <div></div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">Январь 2026</div>
+                    <h3>Обновление дизайна</h3>
+                    <p>Полный редизайн сайта с тёмной темой, адаптивной вёрсткой и новыми функциями.</p>
+                </div>
+                <div class="timeline-dot"></div>
+                <div></div>
+            </div>
+        </div>
+
+        <div class="team-section">
+            <h2 class="section-title">Наша команда</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-avatar">🎮</div>
+                    <h4>AlexPro</h4>
+                    <div class="member-role">Основатель и главный редактор</div>
+                    <p>Играет в PUBG с 2017 года, бывший участник полупрофессиональных турниров.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">📝</div>
+                    <h4>SniperQueen</h4>
+                    <div class="member-role">Автор гайдов</div>
+                    <p>Специалист по тактике и позиционированию, мастер снайперских винтовок.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">💻</div>
+                    <h4>CodeMaster</h4>
+                    <div class="member-role">Разработчик</div>
+                    <p>Отвечает за техническую часть проекта и интерактивные элементы.</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">🎨</div>
+                    <h4>PixelArtist</h4>
+                    <div class="member-role">Дизайнер</div>
+                    <p>Создаёт визуальный стиль и графику для всех разделов сайта.</p>
+                </div>
+            </div>
+        </div>
+
+        <section style="text-align: center; padding: 40px; background: rgba(255,215,0,0.05); border-radius: 15px; margin-top: 40px;">
+            <h2 style="color: #ffd700; margin-bottom: 20px;">Присоединяйся к нам!</h2>
+            <p style="font-size: 18px; margin-bottom: 25px;">Есть идеи или предложения? Хочешь стать частью команды?</p>
+            <a href="3contacts.html" style="display: inline-block; padding: 15px 40px; background: #ffd700; color: #1a1a1a; text-decoration: none; border-radius: 30px; font-weight: bold; transition: all 0.3s;">Связаться с нами</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Battleground Guide</p>
+        <p>Не официальный фан-сайт</p>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            var body = document.body;
+            var btn = document.getElementById('theme-btn');
+            if (body.classList.contains('light-theme')) {
+                body.classList.remove('light-theme');
+                btn.textContent = '🌙';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.add('light-theme');
+                btn.textContent = '☀️';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+    </script>
+</body>
+</html>

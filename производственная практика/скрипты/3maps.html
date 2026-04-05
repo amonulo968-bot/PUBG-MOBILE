@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карты - PUBG Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .rank-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: 2px solid #ffd700;
+            background: transparent;
+            color: #ffd700;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .filter-btn:hover {
+            background: #ffd700;
+            color: #1a1a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        .filter-btn.active {
+            background: #ffd700;
+            color: #1a1a1a;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+        
+        .rank-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .rank-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .category-title {
+            text-align: center;
+            color: #ffd700;
+            font-size: 24px;
+            margin: 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .light-theme .filter-btn {
+            border-color: #333;
+            color: #333;
+        }
+        
+        .light-theme .filter-btn:hover,
+        .light-theme .filter-btn.active {
+            background: #333;
+            color: #fff;
+        }
+        
+        .light-theme .category-title {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <button id="theme-btn" onclick="toggleTheme()">🌙</button>
+
+    <header>
+        <nav>
+            <img src="https://cdn.ruwiki.ru/ruwiki/files/c/c9/%D0%9B%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF_%D0%B8%D0%B3%D1%80%D1%8B_PlayerUnknown%27s_Battlegrounds.jpg" alt="Лого" style="width: 50px; margin-right: 20px;">
+            <div class="logo">PUBG GUIDE</div>
+            <ul id="menu">
+                <ul id="menu" style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                <div style="display: flex; gap: 30px; flex-wrap: wrap; justify-content: center;">
+                    <li><a href="3index.html">Главная</a></li>
+                    <li><a href="3characters.html">Персонажи</a></li>
+                    <li><a href="3maps.html">Карты</a></li>
+                    <li><a href="3guide.html">Гайд</a></li>
+                    <li><a href="esports.html">Киберспорт</a></li>
+                </div>
+                <div style="display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; margin-top: 5px;">
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="gallery.html">Галерея</a></li>
+                    <li><a href="3contacts.html">Контакты</a></li>
+                </div>
+            </ul>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Карты и уровни</h1>
+        <p>Кликни на карту или ранг, чтобы увидеть подробности!</p>
+
+        <h2 class="section-title">Игровые карты</h2>
+        <div class="maps-container">
+            <div class="map-card" onclick="openModal('erangel')">
+                <img src="https://wstatic-prod.pubg.com/web/live/main_090ddf1/img/590dba7.webp" alt="Эрангель">
+                <h3>Эрангель</h3>
+                <p>Классическая карта 8x8 км</p>
+            </div>
+            <div class="map-card" onclick="openModal('miramar')">
+                <img src="https://wstatic-prod.pubg.com/web/live/main_090ddf1/img/24a088e.webp" alt="Мирамар">
+                <h3>Мирамар</h3>
+                <p>Пустынная карта 8x8 км</p>
+            </div>
+            <div class="map-card" onclick="openModal('sanhok')">
+                <img src="https://wstatic-prod.pubg.com/web/live/main_090ddf1/img/ad22769.webp" alt="Санок">
+                <h3>Санок</h3>
+                <p>Джунгли 4x4 км</p>
+            </div>
+            <div class="map-card" onclick="openModal('Livik')">
+                <img src="https://cdn.topuplive.com/cdn-cgi/image/quality=low,format=webp/uploads/images/goods/20250503/1746210757_YJL1OdzVYy.jpg" alt="Ливик">
+                <h3>Ливик</h3>
+                <p>Курортная карта 2x2 км</p>
+            </div>
+        </div>
+
+        <section class="levels-section">
+            <h2>Система уровней аккаунта</h2>
+            <p>В PUBG есть два типа прогрессии: <strong>уровень аккаунта</strong> (Survivor Level) и <strong>ранг в рейтинге</strong> (Ranked Mode).</p>
+            
+            <h3>Уровни аккаунта (Survivor Level)</h3>
+            <table border="1">
+                <tr>
+                    <th>Уровень</th>
+                    <th>Название</th>
+                    <th>Что открывается</th>
+                </tr>
+                <tr><td>1-10</td><td>Новичок</td><td>Базовые скины, тренировочный режим</td></tr>
+                <tr><td>11-30</td><td>Боец</td><td>Режим ранговых игр, новые слоты экипировки</td></tr>
+                <tr><td>31-60</td><td>Ветеран</td><td>Ежедневные задания с лучшими наградами</td></tr>
+                <tr><td>61-100</td><td>Эксперт</td><td>Эксклюзивные предметы в магазине</td></tr>
+                <tr><td>100+</td><td>Легенда</td><td>Золотая рамка профиля, редкие эмоции</td></tr>
+            </table>
+
+            <h3>Как прокачивать уровень быстрее:</h3>
+            <ul>
+                <li>Играйте каждый день — есть бонус за серию дней</li>
+                <li>Выполняйте ежедневные и еженедельные задания</li>
+                <li>Выживайте дольше в матчах — больше опыта за топ-10</li>
+                <li>Играйте в отряде — бонус к опыту за совместную игру</li>
+                <li>Участвуйте в событиях — там дают много опыта</li>
+            </ul>
+        </section>
+
+        <h2 class="section-title">Ранги в рейтинговом режиме</h2>
+        <p class="center-text">Выбери категорию или смотри все ранги!</p>
+        
+        <div class="rank-filter">
+            <button class="filter-btn active" onclick="showRanks('all')">Все</button>
+            <button class="filter-btn" onclick="showRanks('noob')">Нуб</button>
+            <button class="filter-btn" onclick="showRanks('beginner')">Новичок</button>
+            <button class="filter-btn" onclick="showRanks('pro')">Профи</button>
+        </div>
+
+        <div id="all-ranks" class="rank-section active">
+            <div class="maps-container">
+                <div class="map-card" onclick="openRankModal('bronze')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaoxUhTKjVQHIK7Ogy1yaAaYARwj6ksLn3Gg&s" alt="Бронза">
+                    <h3>Бронза</h3>
+                    <p>1500 РО</p>
+                </div>
+                <div class="map-card" onclick="openRankModal('silver')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTT_QGaG1aRbbzP2ifwVkgOJ-trosTZhWKRQ&s" alt="Серебро">
+                    <h3>Серебро</h3>
+                    <p>1800 РО</p>
+                </div>
+                <div class="map-card" onclick="openRankModal('gold')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqFeJeAduKGDazPg5sEdF0XMU71qnwRbsZhg&s" alt="Золото">
+                    <h3>Золото</h3>
+                    <p>2200 РО</p>
+                </div>
+                <div class="map-card" onclick="openRankModal('platinum')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoMzLv0051gG-yH9N6WuTH6cAjIe3wJNHySQ&s" alt="Платина">
+                    <h3>Платина</h3>
+                    <p>2700 РО</p>
+                </div>
+                <div class="map-card" onclick="openRankModal('diamond')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdhn1Bg-fKcw8m5KWD7eiYPckPuVNhE_lxgg&s" alt="Алмаз">
+                    <h3>Алмаз</h3>
+                    <p>3200 РО</p>
+                </div>
+                <div class="map-card" onclick="openRankModal('crown')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRd3MuND_5ooDMo-FPL5MlnXLKxPk7bsu842g&s" alt="Корона">
+                    <h3>Корона</h3>
+                    <p>3700-3800 РО</p>
+                </div>
+                <div class="map-card" onclick="openRankModal('ace')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScXgfThboD_5W0fgX9I1e4Dh-KWKsk7papLw&s" alt="Ас">
+                    <h3>Ас</h3>
+                    <p>4200-4300 РО</p>
+                </div>
+                <div class="map-card" onclick="openRankModal('acemaster')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhWGxVMIJHVjK69603uHyNaZUZFNE2eV2QhQ&s" alt="Ас-Мастер">
+                    <h3>Ас-Мастер</h3>
+                    <p>4700-4800 РО</p>
+                </div>
+                <div class="map-card" onclick="openRankModal('acedominator')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS21TO0IcK6LK8VLXhZidpX_JKSo-CW5FOz8Q&s" alt="Ас-Доминатор">
+                    <h3>Ас-Доминатор</h3>
+                    <p>5200+ РО</p>
+                </div>
+                <div class="map-card" onclick="openRankModal('conqueror')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTZ4ALKFdbY30EI4MxKd1VeZ9hEYZcHSmnYw&s" alt="Завоеватель">
+                    <h3>Завоеватель</h3>
+                    <p>Топ-500 сервера</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="noob-ranks" class="rank-section">
+            <h3 class="category-title">🥉 Нуб (Бронза — Платина)</h3>
+            <div class="maps-container">
+                <div class="map-card" onclick="openRankModal('bronze')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaoxUhTKjVQHIK7Ogy1yaAaYARwj6ksLn3Gg&s" alt="Бронза">
+                    <h3>Бронза</h3>
+                    <p>1500 РО</p>
+                </div>
+                <div class="map-card" onclick="openRankModal('silver')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTT_QGaG1aRbbzP2ifwVkgOJ-trosTZhWKRQ&s" alt="Серебро">
+                    <h3>Серебро</h3>
+                    <p>1800 РО</p>
+                </div>
+                <div class="map-card" onclick="openRankModal('gold')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqFeJeAduKGDazPg5sEdF0XMU71qnwRbsZhg&s" alt="Золото">
+                    <h3>Золото</h3>
+                    <p>2200 РО</p>
+                </div>
+                <div class="map-card" onclick="openRankModal('platinum')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoMzLv0051gG-yH9N6WuTH6cAjIe3wJNHySQ&s" alt="Платина">
+                    <h3>Платина</h3>
+                    <p>2700 РО</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="beginner-ranks" class="rank-section">
+            <h3 class="category-title">🥈 Новичок (Алмаз — Ас)</h3>
+            <div class="maps-container">
+                <div class="map-card" onclick="openRankModal('diamond')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdhn1Bg-fKcw8m5KWD7eiYPckPuVNhE_lxgg&s" alt="Алмаз">
+                    <h3>Алмаз</h3>
+                    <p>3200 РО</p>
+                </div>
+                <div class="map-card" onclick="openRankModal('crown')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRd3MuND_5ooDMo-FPL5MlnXLKxPk7bsu842g&s" alt="Корона">
+                    <h3>Корона</h3>
+                    <p>3700-3800 РО</p>
+                </div>
+                <div class="map-card" onclick="openRankModal('ace')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScXgfThboD_5W0fgX9I1e4Dh-KWKsk7papLw&s" alt="Ас">
+                    <h3>Ас</h3>
+                    <p>4200-4300 РО</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="pro-ranks" class="rank-section">
+            <h3 class="category-title">🥇 Профи (Ас-Мастер — Завоеватель)</h3>
+            <div class="maps-container">
+                <div class="map-card" onclick="openRankModal('acemaster')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhWGxVMIJHVjK69603uHyNaZUZFNE2eV2QhQ&s" alt="Ас-Мастер">
+                    <h3>Ас-Мастер</h3>
+                    <p>4700-4800 РО</p>
+                </div>
+                <div class="map-card" onclick="openRankModal('acedominator')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS21TO0IcK6LK8VLXhZidpX_JKSo-CW5FOz8Q&s" alt="Ас-Доминатор">
+                    <h3>Ас-Доминатор</h3>
+                    <p>5200+ РО</p>
+                </div>
+                <div class="map-card" onclick="openRankModal('conqueror')">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTZ4ALKFdbY30EI4MxKd1VeZ9hEYZcHSmnYw&s" alt="Завоеватель">
+                    <h3>Завоеватель</h3>
+                    <p>Топ-500 сервера</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Battleground Guide</p>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            var body = document.body;
+            var btn = document.getElementById('theme-btn');
+            if (body.classList.contains('light-theme')) {
+                body.classList.remove('light-theme');
+                btn.textContent = '🌙';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.add('light-theme');
+                btn.textContent = '☀️';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        function showRanks(category) {
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+
+            document.querySelectorAll('.rank-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+
+            if (category === 'all') {
+                document.getElementById('all-ranks').classList.add('active');
+            } else if (category === 'noob') {
+                document.getElementById('noob-ranks').classList.add('active');
+            } else if (category === 'beginner') {
+                document.getElementById('beginner-ranks').classList.add('active');
+            } else if (category === 'pro') {
+                document.getElementById('pro-ranks').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея - PUBG Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .gallery-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: 2px solid #ffd700;
+            background: transparent;
+            color: #ffd700;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: #ffd700;
+            color: #1a1a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        .gallery-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .gallery-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .skins-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .skin-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .skin-card:hover {
+            border-color: #ffd700;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255,215,0,0.2);
+        }
+        
+        .skin-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #2a2a2a;
+        }
+        
+        .skin-info {
+            padding: 20px;
+        }
+        
+        .skin-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 8px;
+        }
+        
+        .skin-type {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        
+        .skin-type.old {
+            background: #8b4513;
+            color: #fff;
+        }
+        
+        .skin-type.regular {
+            background: #4a4a4a;
+            color: #fff;
+        }
+        
+        .skin-type.rare {
+            background: #9932cc;
+            color: #fff;
+        }
+        
+        .skin-type.epic {
+            background: #ff8c00;
+            color: #fff;
+        }
+        
+        .skin-type.legendary {
+            background: #ffd700;
+            color: #1a1a1a;
+        }
+        
+        .skin-description {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .skin-price {
+            margin-top: 10px;
+            font-size: 18px;
+            color: #ffd700;
+            font-weight: bold;
+        }
+        
+        .weapons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .weapon-card {
+            background: linear-gradient(135deg, rgba(255,215,0,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255,215,0,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .weapon-card:hover {
+            transform: scale(1.02);
+            border-color: #ffd700;
+        }
+        
+        .weapon-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .weapon-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        
+        .weapon-title h3 {
+            color: #ffd700;
+            margin-bottom: 5px;
+        }
+        
+        .weapon-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            font-size: 14px;
+        }
+        
+        .stat-bar {
+            background: rgba(255,255,255,0.1);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        
+        .stat-fill {
+            height: 100%;
+            background: #ffd700;
+            border-radius: 4px;
+        }
+        
+        .light-theme .filter-btn {
+            border-color: #333;
+            color: #333;
+        }
+        
+        .light-theme .filter-btn:hover,
+        .light-theme .filter-btn.active {
+            background: #333;
+            color: #fff;
+        }
+        
+        .light-theme .skin-name {
+            color: #333;
+        }
+        
+        .light-theme .skin-price {
+            color: #333;
+        }
+        
+        .light-theme .weapon-title h3 {
+            color: #333;
+        }
+        
+        .light-theme .weapon-card {
+            background: linear-gradient(135deg, rgba(0,0,0,0.05) 0%, rgba(255,255,255,0.8) 100%);
+            border-color: rgba(0,0,0,0.2);
+        }
+        
+        .light-theme .weapon-card:hover {
+            border-color: #333;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: #1a1a1a;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 2px solid #ffd700;
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,215,0,0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: #ffd700;
+            font-size: 30px;
+            cursor: pointer;
+        }
+        
+        .light-theme .modal-content {
+            background: #f5f5f5;
+            border-color: #333;
+        }
+        
+        .light-theme .close-btn {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <button id="theme-btn" onclick="toggleTheme()">🌙</button>
+
+    <header>
+        <nav>
+            <img src="https://cdn.ruwiki.ru/ruwiki/files/c/c9/%D0%9B%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF_%D0%B8%D0%B3%D1%80%D1%8B_PlayerUnknown%27s_Battlegrounds.jpg" alt="Лого" style="width: 50px; margin-right: 20px;">
+            <div class="logo">PUBG GUIDE</div>
+            <ul id="menu">
+                <ul id="menu" style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                <div style="display: flex; gap: 30px; flex-wrap: wrap; justify-content: center;">
+                    <li><a href="3index.html">Главная</a></li>
+                    <li><a href="3characters.html">Персонажи</a></li>
+                    <li><a href="3maps.html">Карты</a></li>
+                    <li><a href="3guide.html">Гайд</a></li>
+                    <li><a href="esports.html">Киберспорт</a></li>
+                </div>
+                <div style="display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; margin-top: 5px;">
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="gallery.html">Галерея</a></li>
+                    <li><a href="3contacts.html">Контакты</a></li>
+                </div>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Галерея</h1>
+        <p class="center-text">Коллекция редких скинов и оружия. Выбери категорию!</p>
+
+        <!-- Фильтры -->
+        <div class="gallery-filter">
+            <button class="filter-btn active" onclick="showGallery('all')">Все</button>
+            <button class="filter-btn" onclick="showGallery('outfits')">Костюмы</button>
+            <button class="filter-btn" onclick="showGallery('weapons')">Оружие</button>
+        </div>
+
+        <!-- Все предметы -->
+        <div id="all-gallery" class="gallery-section active">
+            <h2 class="section-title">Популярные предметы</h2>
+            <div class="skins-grid" id="all-items-grid"></div>
+        </div>
+
+        <!-- Костюмы -->
+        <div id="outfits-gallery" class="gallery-section">
+            <h2 class="section-title">Костюмы и скины</h2>
+            
+            <div class="gallery-filter" style="margin-top: 20px;">
+                <button class="filter-btn active" onclick="filterOutfits('all')">Все костюмы</button>
+                <button class="filter-btn" onclick="filterOutfits('old')">Old School</button>
+                <button class="filter-btn" onclick="filterOutfits('regular')">Обычные</button>
+            </div>
+            
+            <div class="skins-grid" id="outfits-grid"></div>
+        </div>
+
+        <!-- Оружие -->
+        <div id="weapons-gallery" class="gallery-section">
+            <h2 class="section-title">Скины на оружие</h2>
+            <div class="weapons-grid" id="weapons-grid"></div>
+        </div>
+    </main>
+
+    <!-- Модальное окно -->
+    <div id="skinModal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 id="modalTitle">Название</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Контент -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Battleground Guide</p>
+    </footer>
+
+    <script>
+        // Данные о костюмах
+        const outfits = [
+            {
+                id: 1,
+                name: "Target Practice",
+                type: "old",
+                rarity: "rare",
+                image: "https://steamcdn-a.akamaihd.net/apps/583950/icons/set01/0005_large_schinese.5f8e1e1a5c0e1e1e5c0e1e1e5c0e1e1e5c0e1e1e.png",
+                description: "Классический костюм из ранних сезонов. Жёлтая мишень на спине делает игрока заметным, но это часть стиля.",
+                price: "Редкий (не продаётся)",
+                year: "2017",
+                details: "Один из первых скинов в игре. Выдавался за участие в закрытом бета-тестировании."
+            },
+            {
+                id: 2,
+                name: "PlayerUnknown Set",
+                type: "old",
+                rarity: "legendary",
+                image: "https://steamcdn-a.akamaihd.net/apps/583950/icons/set01/0010_large_schinese.5f8e1e1a5c0e1e1e5c0e1e1e5c0e1e1e5c0e1e1e.png",
+                description: "Легендарный сет создателя игры. Чёрное пальто и шапка-ушанка — узнаваемый образ Брендана Грина.",
+                price: "Легендарный",
+                year: "2017",
+                details: "Самый редкий сет в игре. Выдавался только на турнирах и специальных мероприятиях."
+            },
+            {
+                id: 3,
+                name: "School Uniform",
+                type: "old",
+                rarity: "epic",
+                image: "https://steamcdn-a.akamaihd.net/apps/583950/icons/set01/0015_large_schinese.5f8e1e1a5c0e1e1e5c0e1e1e5c0e1e1e5c0e1e1e.png",
+                description: "Школьная форма в корейском стиле. Популярна среди коллекционеров old-school скинов.",
+                price: "Эпический",
+                year: "2018",
+                details: "Вдохновлен азиатской культурой. Доступен только через торговую площадку Steam."
+            },
+            {
+                id: 4,
+                name: "Tracksuit Yellow",
+                type: "old",
+                rarity: "rare",
+                image: "https://steamcdn-a.akamaihd.net/apps/583950/icons/set01/0020_large_schinese.5f8e1e1a5c0e1e1e5c0e1e1e5c0e1e1e5c0e1e1e.png",
+                description: "Жёлтый спортивный костюм — символ раннего PUBG. Любим скримерами и стримерами.",
+                price: "Редкий",
+                year: "2017",
+                details: "Культовый скин. Ранее продавался в магазине, сейчас только на торговой площадке."
+            },
+            {
+                id: 5,
+                name: "Military Set",
+                type: "regular",
+                rarity: "regular",
+                image: "https://steamcdn-a.akamaihd.net/apps/583950/icons/set01/0025_large_schinese.5f8e1e1a5c0e1e1e5c0e1e1e5c0e1e1e5c0e1e1e.png",
+                description: "Стандартный военный комплект. Практичный камуфляж для любой карты.",
+                price: "500 G-Coin",
+                year: "2023",
+                details: "Всегда доступен в магазине. Хороший выбор для новичков."
+            },
+            {
+                id: 6,
+                name: "Desert Digital",
+                type: "regular",
+                rarity: "regular",
+                image: "https://steamcdn-a.akamaihd.net/apps/583950/icons/set01/0030_large_schinese.5f8e1e1a5c0e1e1e5c0e1e1e5c0e1e1e5c0e1e1e.png",
+                description: "Пустынный камуфляж идеально подходит для Мирамара. Песочные тона и цифровой паттерн.",
+                price: "800 G-Coin",
+                year: "2024",
+                details: "Оптимизирован под пустынную карту. Включает штаны, куртку и шапку."
+            },
+            {
+                id: 7,
+                name: "Jungle Explorer",
+                type: "regular",
+                rarity: "rare",
+                image: "https://steamcdn-a.akamaihd.net/apps/583950/icons/set01/0035_large_schinese.5f8e1e1a5c0e1e1e5c0e1e1e5c0e1e1e5c0e1e1e.png",
+                description: "Сет для выживания в джунглях. Зелёные оттенки маскируют на Саноке.",
+                price: "1200 G-Coin",
+                year: "2024",
+                details: "Включает рюкзак с бедонами и мачете на поясе."
+            },
+            {
+                id: 8,
+                name: "Cyberpunk 2077",
+                type: "regular",
+                rarity: "epic",
+                image: "https://steamcdn-a.akamaihd.net/apps/583950/icons/set01/0040_large_schinese.5f8e1e1a5c0e1e1e5c0e1e1e5c0e1e1e5c0e1e1e.png",
+                description: "Коллаборация с Cyberpunk 2077. Неоновые акценты и футуристический дизайн.",
+                price: "2000 G-Coin",
+                year: "2025",
+                details: "Ограниченное издание. Светящиеся элементы видны ночью."
+            },
+            {
+                id: 9,
+                name: "Winter Camo",
+                type: "regular",
+                rarity: "regular",
+                image: "https://steamcdn-a.akamaihd.net/apps/583950/icons/set01/0045_large_schinese.5f8e1e1a5c0e1e1e5c0e1e1e5c0e1e1e5c0e1e1e.png",
+                description: "Зимний камуфляж для Викенди. Белые и серые тона.",
+                price: "900 G-Coin",
+                year: "2024",
+                details: "Идеален для снежной карты. Включает белую балаклаву."
+            },
+            {
+                id: 10,
+                name: "Gold Plate",
+                type: "regular",
+                rarity: "legendary",
+                image: "https://steamcdn-a.akamaihd.net/apps/583950/icons/set01/0050_large_schinese.5f8e1e1a5c0e1e1e5c0e1e1e5c0e1e1e5c0e1e1e.png",
+                description: "Позолоченный сет для настоящих победителей. Блестит на солнце Эрангеля.",
+                price: "5000 G-Coin",
+                year: "2025",
+                details: "Самый дорогой сет в магазине. Золотой шлем и бронежилет включены."
+            }
+        ];
+
+        // Данные об оружии
+        const weapons = [
+            {
+                id: 'w1',
+                name: "Glacier M416",
+                type: "old",
+                rarity: "legendary",
+                icon: "❄️",
+                description: "Ледяной скин на M416. Частицы снега при стрельбе.",
+                stats: { damage: 41, range: 60, stability: 85, fireRate: 75 },
+                price: "Легендарный",
+                year: "2018"
+            },
+            {
+                id: 'w2',
+                name: "Gold Plate AKM",
+                type: "old",
+                rarity: "epic",
+                icon: "🔫",
+                description: "Золотой АКМ из ранних ящиков. Классика коллекционирования.",
+                stats: { damage: 47, range: 60, stability: 65, fireRate: 65 },
+                price: "Эпический",
+                year: "2017"
+            },
+            {
+                id: 'w3',
+                name: "Toy Soldier M24",
+                type: "regular",
+                rarity: "rare",
+                icon: "🎯",
+                description: "Снайперка в стиле игрушечного солдатика. Зелёный пластиковый вид.",
+                stats: { damage: 79, range: 95, stability: 45, fireRate: 20 },
+                price: "1200 G-Coin",
+                year: "2024"
+            },
+            {
+                id: 'w4',
+                name: "Cyberpunk Beryl",
+                type: "regular",
+                rarity: "epic",
+                icon: "⚡",
+                description: "Неоновый Beryl M762 с анимированными элементами.",
+                stats: { damage: 47, range: 55, stability: 60, fireRate: 80 },
+                price: "2000 G-Coin",
+                year: "2025"
+            },
+            {
+                id: 'w5',
+                name: "Dragon Lore AWM",
+                type: "regular",
+                rarity: "legendary",
+                icon: "🐉",
+                description: "Драконий AWM с анимацией огня при перезарядке.",
+                stats: { damage: 105, range: 100, stability: 40, fireRate: 15 },
+                price: "Легендарный",
+                year: "2024"
+            },
+            {
+                id: 'w6',
+                name: "Classic Wood Kar98k",
+                type: "old",
+                rarity: "rare",
+                icon: "🌳",
+                description: "Классическое деревянное ложе для Kar98k. Ностальгия по старому PUBG.",
+                stats: { damage: 79, range: 90, stability: 50, fireRate: 25 },
+                price: "Редкий",
+                year: "2017"
+            }
+        ];
+
+        function renderOutfits(filter = 'all') {
+            const grid = document.getElementById('outfits-grid');
+            const allGrid = document.getElementById('all-items-grid');
+            
+            let filtered = outfits;
+            if (filter !== 'all') {
+                filtered = outfits.filter(o => o.type === filter);
+            }
+            
+            const html = filtered.map(outfit => `
+                <div class="skin-card" onclick="openSkinModal(${outfit.id})">
+                    <div class="skin-image" style="background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%); display: flex; align-items: center; justify-content: center; font-size: 60px;">
+                        👕
+                    </div>
+                    <div class="skin-info">
+                        <span class="skin-type ${outfit.rarity}">${outfit.rarity}</span>
+                        <div class="skin-name">${outfit.name}</div>
+                        <div class="skin-description">${outfit.description}</div>
+                        <div class="skin-price">${outfit.price}</div>
+                    </div>
+                </div>
+            `).join('');
+            
+            grid.innerHTML = html;
+            
+            // Для вкладки "Все" показываем топ-6 предметов
+            if (allGrid && filter === 'all') {
+                const topItems = [...outfits, ...weapons].slice(0, 6);
+                allGrid.innerHTML = topItems.map(item => `
+                    <div class="skin-card" onclick="${item.icon ? `openWeaponModal('${item.id}')` : `openSkinModal(${item.id})`}">
+                        <div class="skin-image" style="background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%); display: flex; align-items: center; justify-content: center; font-size: 60px;">
+                            ${item.icon || '👕'}
+                        </div>
+                        <div class="skin-info">
+                            <span class="skin-type ${item.rarity}">${item.rarity}</span>
+                            <div class="skin-name">${item.name}</div>
+                            <div class="skin-description">${item.description.substring(0, 80)}...</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function renderWeapons() {
+            const grid = document.getElementById('weapons-grid');
+            grid.innerHTML = weapons.map(weapon => `
+                <div class="weapon-card" onclick="openWeaponModal('${weapon.id}')">
+                    <div class="weapon-header">
+                        <div class="weapon-icon">${weapon.icon}</div>
+                        <div class="weapon-title">
+                            <h3>${weapon.name}</h3>
+                            <span class="skin-type ${weapon.rarity}">${weapon.rarity}</span>
+                        </div>
+                    </div>
+                    <div class="weapon-stats">
+                        <div>Урон: ${weapon.stats.damage}
+                            <div class="stat-bar"><div class="stat-fill" style="width: ${weapon.stats.damage}%"></div></div>
+                        </div>
+                        <div>Дальность: ${weapon.stats.range}
+                            <div class="stat-bar"><div class="stat-fill" style="width: ${weapon.stats.range}%"></div></div>
+                        </div>
+                        <div>Стабильность: ${weapon.stats.stability}
+                            <div class="stat-bar"><div class="stat-fill" style="width: ${weapon.stats.stability}%"></div></div>
+                        </div>
+                        <div>Скорострельность: ${weapon.stats.fireRate}
+                            <div class="stat-bar"><div class="stat-fill" style="width: ${weapon.stats.fireRate}%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showGallery(category) {
+            document.querySelectorAll('.gallery-filter .filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            document.querySelectorAll('.gallery-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            if (category === 'all') {
+                document.getElementById('all-gallery').classList.add('active');
+                renderOutfits('all');
+            } else if (category === 'outfits') {
+                document.getElementById('outfits-gallery').classList.add('active');
+                renderOutfits('all');
+            } else if (category === 'weapons') {
+                document.getElementById('weapons-gallery').classList.add('active');
+                renderWeapons();
+            }
+        }
+
+        function filterOutfits(type) {
+            document.querySelectorAll('#outfits-gallery .filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            renderOutfits(type);
+        }
+
+        function openSkinModal(id) {
+            const outfit = outfits.find(o => o.id === id);
+            if (!outfit) return;
+            
+            document.getElementById('modalTitle').textContent = outfit.name;
+            document.getElementById('modalBody').innerHTML = `
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="font-size: 100px; margin-bottom: 20px;">👕</div>
+                    <span class="skin-type ${outfit.rarity}" style="font-size: 16px; padding: 8px 20px;">${outfit.rarity}</span>
+                </div>
+                <p style="font-size: 16px; line-height: 1.6; margin-bottom: 15px;"><strong>Описание:</strong> ${outfit.description}</p>
+                <p style="font-size: 16px; margin-bottom: 10px;"><strong>Год выпуска:</strong> ${outfit.year}</p>
+                <p style="font-size: 16px; margin-bottom: 10px;"><strong>Цена:</strong> <span style="color: #ffd700; font-weight: bold;">${outfit.price}</span></p>
+                <p style="font-size: 16px; line-height: 1.6; background: rgba(255,215,0,0.1); padding: 15px; border-radius: 10px; margin-top: 15px;">
+                    <strong>Интересный факт:</strong> ${outfit.details}
+                </p>
+            `;
+            document.getElementById('skinModal').classList.add('active');
+        }
+
+        function openWeaponModal(id) {
+            const weapon = weapons.find(w => w.id === id);
+            if (!weapon) return;
+            
+            document.getElementById('modalTitle').textContent = weapon.name;
+            document.getElementById('modalBody').innerHTML = `
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="font-size: 100px; margin-bottom: 20px;">${weapon.icon}</div>
+                    <span class="skin-type ${weapon.rarity}" style="font-size: 16px; padding: 8px 20px;">${weapon.rarity}</span>
+                </div>
+                <p style="font-size: 16px; line-height: 1.6; margin-bottom: 20px;">${weapon.description}</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                    <div style="background: rgba(255,215,0,0.1); padding: 15px; border-radius: 10px;">
+                        <div style="font-size: 24px; font-weight: bold; color: #ffd700;">${weapon.stats.damage}</div>
+                        <div style="font-size: 12px; color: #aaa;">Урон</div>
+                    </div>
+                    <div style="background: rgba(255,215,0,0.1); padding: 15px; border-radius: 10px;">
+                        <div style="font-size: 24px; font-weight: bold; color: #ffd700;">${weapon.stats.range}</div>
+                        <div style="font-size: 12px; color: #aaa;">Дальность</div>
+                    </div>
+                    <div style="background: rgba(255,215,0,0.1); padding: 15px; border-radius: 10px;">
+                        <div style="font-size: 24px; font-weight: bold; color: #ffd700;">${weapon.stats.stability}</div>
+                        <div style="font-size: 12px; color: #aaa;">Стабильность</div>
+                    </div>
+                    <div style="background: rgba(255,215,0,0.1); padding: 15px; border-radius: 10px;">
+                        <div style="font-size: 24px; font-weight: bold; color: #ffd700;">${weapon.stats.fireRate}</div>
+                        <div style="font-size: 12px; color: #aaa;">Скорострельность</div>
+                    </div>
+                </div>
+                <p style="font-size: 16px; margin-bottom: 10px;"><strong>Год выпуска:</strong> ${weapon.year}</p>
+                <p style="font-size: 16px;"><strong>Доступность:</strong> ${weapon.price}</p>
+            `;
+            document.getElementById('skinModal').classList.add('active');
+        }
+
+        function closeModal(event) {
+            if (!event || event.target.id === 'skinModal' || event.target.classList.contains('close-btn')) {
+                document.getElementById('skinModal').classList.remove('active');
+            }
+        }
+
+        function toggleTheme() {
+            var body = document.body;
+            var btn = document.getElementById('theme-btn');
+            if (body.classList.contains('light-theme')) {
+                body.classList.remove('light-theme');
+                btn.textContent = '🌙';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.add('light-theme');
+                btn.textContent = '☀️';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Инициализация
+        renderOutfits('all');
+        renderWeapons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - PUBG Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="theme-btn" onclick="toggleTheme()">🌙</button>
+
+    <header>
+        <nav>
+            <img src="https://cdn.ruwiki.ru/ruwiki/files/c/c9/%D0%9B%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF_%D0%B8%D0%B3%D1%80%D1%8B_PlayerUnknown%27s_Battlegrounds.jpg" alt="Лого" style="width: 50px; margin-right: 20px;">
+            <div class="logo">PUBG GUIDE</div>
+            <ul id="menu">
+                <ul id="menu" style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                <div style="display: flex; gap: 30px; flex-wrap: wrap; justify-content: center;">
+                    <li><a href="3index.html">Главная</a></li>
+                    <li><a href="3characters.html">Персонажи</a></li>
+                    <li><a href="3maps.html">Карты</a></li>
+                    <li><a href="3guide.html">Гайд</a></li>
+                    <li><a href="esports.html">Киберспорт</a></li>
+                </div>
+                <div style="display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; margin-top: 5px;">
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="gallery.html">Галерея</a></li>
+                    <li><a href="3contacts.html">Контакты</a></li>
+                </div>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Контакты</h1>
+
+        <div class="contact-info">
+            <h2>Связаться с автором</h2>
+            <p>Email: pubgfan@mail.ru</p>
+            <p>Discord: PUBG_Guide#1234</p>
+        </div>
+
+        <h2>Официальные сообщества PUBG</h2>
+        <ul>
+            <li><a href="https://pubg.com" target="_blank">Официальный сайт</a></li>
+            <li><a href="https://vk.com/pubg" target="_blank">VK</a></li>
+            <li><a href="https://twitter.com/PUBG" target="_blank">Twitter</a></li>
+            <li><a href="https://youtube.com/pubg" target="_blank">YouTube</a></li>
+        </ul>
+
+        <h2>Форма обратной связи</h2>
+        <form id="contactForm" onsubmit="return checkForm(event)">
+            <div class="form-group">
+                <label>Ваше имя:</label>
+                <input type="text" id="userName" placeholder="Иван">
+            </div>
+
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" id="userEmail" placeholder="ivan@mail.ru">
+            </div>
+
+            <div class="form-group">
+                <label>Сообщение:</label>
+                <textarea id="userMessage" rows="5" placeholder="Ваш вопрос..."></textarea>
+            </div>
+
+            <button type="submit">Отправить</button>
+        </form>
+
+        <div id="errorMsg" style="color: red; margin-top: 10px;"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Battleground Guide</p>
+        <p>Не официальный фан-сайт</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
